@@ -1,0 +1,21 @@
+{
+  "name": "whatsapp-api-baileys",
+  "version": "1.0.0",
+  "description": "WhatsApp API using Baileys",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js"
+  },
+  "keywords": ["whatsapp", "api", "baileys"],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "baileys": "latest",
+    "express": "^4.18.2",
+    "pino": "^8.16.1",
+    "qrcode": "^1.5.3",
+    "node-cache": "^5.1.2"
+  }
+}

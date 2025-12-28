@@ -1,0 +1,532 @@
+{
+  "info": {
+    "name": "WhatsApp API - Baileys",
+    "description": "Collection untuk WhatsApp API menggunakan Baileys library",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Get QR Code",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/auth/qr",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "qr"]
+            },
+            "description": "Mendapatkan QR code untuk autentikasi WhatsApp. Scan QR code dengan WhatsApp mobile app."
+          }
+        },
+        {
+          "name": "Request Pairing Code",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"phoneNumber\": \"628123456789\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/pairing-code",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "pairing-code"]
+            },
+            "description": "Request pairing code sebagai alternatif QR code. Phone number harus dalam format E.164 tanpa tanda +."
+          }
+        },
+        {
+          "name": "Check Connection Status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/auth/status",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "status"]
+            },
+            "description": "Mengecek status koneksi WhatsApp."
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/auth/logout",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "logout"]
+            },
+            "description": "Logout dari WhatsApp dan menghapus session."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Messages",
+      "item": [
+        {
+          "name": "Send Text Message",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jid\": \"628123456789@s.whatsapp.net\",\n  \"text\": \"Hello World! This is a test message.\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/messages/send-text",
+              "host": ["{{base_url}}"],
+              "path": ["api", "messages", "send-text"]
+            },
+            "description": "Mengirim pesan text ke nomor WhatsApp atau grup."
+          }
+        },
+        {
+          "name": "Send Image",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jid\": \"628123456789@s.whatsapp.net\",\n  \"imageUrl\": \"https://picsum.photos/800/600\",\n  \"caption\": \"Check this beautiful image!\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/messages/send-image",
+              "host": ["{{base_url}}"],
+              "path": ["api", "messages", "send-image"]
+            },
+            "description": "Mengirim gambar dengan caption (opsional)."
+          }
+        },
+        {
+          "name": "Send Video",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jid\": \"628123456789@s.whatsapp.net\",\n  \"videoUrl\": \"https://example.com/sample-video.mp4\",\n  \"caption\": \"Watch this video!\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/messages/send-video",
+              "host": ["{{base_url}}"],
+              "path": ["api", "messages", "send-video"]
+            },
+            "description": "Mengirim video dengan caption (opsional)."
+          }
+        },
+        {
+          "name": "Send Audio",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jid\": \"628123456789@s.whatsapp.net\",\n  \"audioUrl\": \"https://example.com/sample-audio.mp3\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/messages/send-audio",
+              "host": ["{{base_url}}"],
+              "path": ["api", "messages", "send-audio"]
+            },
+            "description": "Mengirim file audio."
+          }
+        },
+        {
+          "name": "Send Document",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jid\": \"628123456789@s.whatsapp.net\",\n  \"documentUrl\": \"https://example.com/document.pdf\",\n  \"mimetype\": \"application/pdf\",\n  \"fileName\": \"document.pdf\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/messages/send-document",
+              "host": ["{{base_url}}"],
+              "path": ["api", "messages", "send-document"]
+            },
+            "description": "Mengirim dokumen dengan mimetype dan nama file."
+          }
+        },
+        {
+          "name": "Delete Message",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jid\": \"628123456789@s.whatsapp.net\",\n  \"messageKey\": {\n    \"remoteJid\": \"628123456789@s.whatsapp.net\",\n    \"fromMe\": true,\n    \"id\": \"BAE5XXXXXXXXXXXXX\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/messages/delete",
+              "host": ["{{base_url}}"],
+              "path": ["api", "messages", "delete"]
+            },
+            "description": "Menghapus pesan yang sudah dikirim. Hanya bisa menghapus pesan yang dikirim oleh bot (fromMe: true)."
+          }
+        },
+        {
+          "name": "Edit Message",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jid\": \"628123456789@s.whatsapp.net\",\n  \"messageKey\": {\n    \"remoteJid\": \"628123456789@s.whatsapp.net\",\n    \"fromMe\": true,\n    \"id\": \"BAE5XXXXXXXXXXXXX\"\n  },\n  \"newText\": \"This is the edited message\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/messages/edit",
+              "host": ["{{base_url}}"],
+              "path": ["api", "messages", "edit"]
+            },
+            "description": "Edit pesan yang sudah dikirim. Hanya bisa edit pesan yang dikirim oleh bot (fromMe: true)."
+          }
+        },
+        {
+          "name": "React to Message",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jid\": \"628123456789@s.whatsapp.net\",\n  \"messageKey\": {\n    \"remoteJid\": \"628123456789@s.whatsapp.net\",\n    \"fromMe\": false,\n    \"id\": \"BAE5XXXXXXXXXXXXX\"\n  },\n  \"emoji\": \"👍\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/messages/react",
+              "host": ["{{base_url}}"],
+              "path": ["api", "messages", "react"]
+            },
+            "description": "Memberikan reaksi emoji pada pesan. Kirim empty string untuk menghapus reaksi."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Groups",
+      "item": [
+        {
+          "name": "Create Group",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"My Awesome Group\",\n  \"participants\": [\n    \"628123456789@s.whatsapp.net\",\n    \"628987654321@s.whatsapp.net\"\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/groups/create",
+              "host": ["{{base_url}}"],
+              "path": ["api", "groups", "create"]
+            },
+            "description": "Membuat grup WhatsApp baru dengan nama dan daftar participant."
+          }
+        },
+        {
+          "name": "Add Participants",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"groupJid\": \"120363XXXX@g.us\",\n  \"participants\": [\n    \"628123456789@s.whatsapp.net\"\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/groups/add-participants",
+              "host": ["{{base_url}}"],
+              "path": ["api", "groups", "add-participants"]
+            },
+            "description": "Menambahkan participant ke grup."
+          }
+        },
+        {
+          "name": "Remove Participants",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"groupJid\": \"120363XXXX@g.us\",\n  \"participants\": [\n    \"628123456789@s.whatsapp.net\"\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/groups/remove-participants",
+              "host": ["{{base_url}}"],
+              "path": ["api", "groups", "remove-participants"]
+            },
+            "description": "Mengeluarkan participant dari grup."
+          }
+        },
+        {
+          "name": "Promote to Admin",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"groupJid\": \"120363XXXX@g.us\",\n  \"participants\": [\n    \"628123456789@s.whatsapp.net\"\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/groups/promote",
+              "host": ["{{base_url}}"],
+              "path": ["api", "groups", "promote"]
+            },
+            "description": "Mempromosikan participant menjadi admin grup."
+          }
+        },
+        {
+          "name": "Demote from Admin",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"groupJid\": \"120363XXXX@g.us\",\n  \"participants\": [\n    \"628123456789@s.whatsapp.net\"\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/groups/demote",
+              "host": ["{{base_url}}"],
+              "path": ["api", "groups", "demote"]
+            },
+            "description": "Menurunkan admin grup menjadi participant biasa."
+          }
+        },
+        {
+          "name": "Leave Group",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"groupJid\": \"120363XXXX@g.us\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/groups/leave",
+              "host": ["{{base_url}}"],
+              "path": ["api", "groups", "leave"]
+            },
+            "description": "Keluar dari grup."
+          }
+        },
+        {
+          "name": "Update Group Subject",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"groupJid\": \"120363XXXX@g.us\",\n  \"subject\": \"New Group Name\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/groups/update-subject",
+              "host": ["{{base_url}}"],
+              "path": ["api", "groups", "update-subject"]
+            },
+            "description": "Mengubah nama grup."
+          }
+        },
+        {
+          "name": "Update Group Description",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"groupJid\": \"120363XXXX@g.us\",\n  \"description\": \"This is the new group description with more details.\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/groups/update-description",
+              "host": ["{{base_url}}"],
+              "path": ["api", "groups", "update-description"]
+            },
+            "description": "Mengubah deskripsi grup."
+          }
+        },
+        {
+          "name": "Get Group Metadata",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/groups/metadata/120363XXXX@g.us",
+              "host": ["{{base_url}}"],
+              "path": ["api", "groups", "metadata", "120363XXXX@g.us"]
+            },
+            "description": "Mendapatkan informasi lengkap tentang grup (nama, deskripsi, participant, admin, dll)."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Privacy & Blocking",
+      "item": [
+        {
+          "name": "Block User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jid\": \"628123456789@s.whatsapp.net\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/groups/block",
+              "host": ["{{base_url}}"],
+              "path": ["api", "groups", "block"]
+            },
+            "description": "Memblokir user."
+          }
+        },
+        {
+          "name": "Unblock User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jid\": \"628123456789@s.whatsapp.net\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/groups/unblock",
+              "host": ["{{base_url}}"],
+              "path": ["api", "groups", "unblock"]
+            },
+            "description": "Membuka blokir user."
+          }
+        },
+        {
+          "name": "Get Blocklist",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/groups/blocklist",
+              "host": ["{{base_url}}"],
+              "path": ["api", "groups", "blocklist"]
+            },
+            "description": "Mendapatkan daftar user yang diblokir."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Server Status",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/",
+          "host": ["{{base_url}}"],
+          "path": [""]
+        },
+        "description": "Mengecek status server dan koneksi WhatsApp."
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000",
+      "type": "string"
+    }
+  ]
+}
